@@ -23,6 +23,62 @@
   }
   #corner-music-toggle:hover { filter: brightness(1.08); }
 </style>
+<style id="continuous-finale-style">
+  #continuous-finale {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 15% 15%, #ffe1e9 0, transparent 38%),
+      radial-gradient(ellipse at 85% 85%, #f7dce5 0, transparent 38%),
+      #fff7f6;
+    color: #563d48;
+    text-align: center;
+  }
+  #continuous-finale[hidden] { display: none; }
+  .cf-content { position: relative; z-index: 2; }
+  .cf-line {
+    min-height: 1.25em;
+    margin: 12px 0;
+    font: clamp(2.8rem, 12vw, 6rem)/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: .08em;
+  }
+  #cf-name { color: #c7335c; }
+  .cf-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .cf-button {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #c7335c;
+    color: white;
+    font: 600 14px Arial, sans-serif;
+    cursor: pointer;
+  }
+  .cf-button.secondary { background: #f8e9ed; color: #8f2949; }
+  .cf-heart {
+    position: absolute;
+    bottom: -35px;
+    color: rgba(199, 51, 92, .25);
+    pointer-events: none;
+    animation: cf-float 10s linear infinite;
+  }
+  .cf-heart:nth-child(1) { left: 12%; font-size: 22px; }
+  .cf-heart:nth-child(2) { left: 35%; font-size: 16px; animation-delay: 3s; }
+  .cf-heart:nth-child(3) { left: 68%; font-size: 25px; animation-delay: 1s; }
+  .cf-heart:nth-child(4) { left: 88%; font-size: 18px; animation-delay: 5s; }
+  @keyframes cf-float {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf-heart { animation: none; }
+  }
+</style>
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true">
@@ -137,8 +193,93 @@
   });
 })();
 </script>
+<div id="continuous-finale" hidden>
+  <span class="cf-heart" aria-hidden="true">♥</span>
+  <span class="cf-heart" aria-hidden="true">♥</span>
+  <span class="cf-heart" aria-hidden="true">♥</span>
+  <span class="cf-heart" aria-hidden="true">♥</span>
+  <main class="cf-content">
+    <div class="cf-line"><span id="cf-love"></span></div>
+    <div class="cf-line"><span id="cf-name"></span></div>
+    <div class="cf-buttons">
+      <button class="cf-button secondary" id="cf-back" type="button">Back to memories</button>
+      <button class="cf-button" id="cf-music" type="button">❚❚ Pause music</button>
+    </div>
+  </main>
+</div>
+<script id="continuous-finale-script">
+(function () {
+  const overlay = document.getElementById("continuous-finale");
+  const audio = document.getElementById("audio-player");
+  const love = document.getElementById("cf-love");
+  const name = document.getElementById("cf-name");
+  const musicButton = document.getElementById("cf-music");
+  let typingTimer;
+
+  function typeText(element, text, index, done) {
+    if (index < text.length) {
+      element.textContent += text[index];
+      typingTimer = window.setTimeout(function () {
+        typeText(element, text, index + 1, done);
+      }, 150);
+    } else if (done) {
+      done();
+    }
+  }
+
+  function startTyping() {
+    window.clearTimeout(typingTimer);
+    love.textContent = "";
+    name.textContent = "";
+    typeText(love, "I LOVE YOU", 0, function () {
+      typingTimer = window.setTimeout(function () {
+        typeText(name, "ANJALI", 0);
+      }, 400);
+    });
+  }
+
+  function updateMusicButton() {
+    if (audio) musicButton.textContent = audio.paused ? "▶ Play music" : "❚❚ Pause music";
+  }
+
+  // Same-page finale: keep the current audio element and playback position.
+  document.addEventListener("click", function (event) {
+    const next = event.target.closest('a[href="ending.html"], #start-finale');
+    if (!next) return;
+
+    event.preventDefault();
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    startTyping();
+
+    // If already playing, leave it alone. If autoplay was blocked, this click can start it.
+    if (audio && audio.paused) {
+      audio.play().catch(updateMusicButton);
+    }
+    updateMusicButton();
+  }, true);
+
+  document.getElementById("cf-back").addEventListener("click", function () {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+  });
+
+  musicButton.addEventListener("click", function () {
+    if (!audio) return;
+    if (audio.paused) audio.play().catch(updateMusicButton);
+    else audio.pause();
+  });
+
+  if (audio) {
+    audio.addEventListener("play", updateMusicButton);
+    audio.addEventListener("pause", updateMusicButton);
+    updateMusicButton();
+  }
+})();
+</script>
 </body>
 </html>
+
 
 
 

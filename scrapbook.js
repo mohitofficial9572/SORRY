@@ -117,7 +117,8 @@ const photos = allPhotos.filter(function (_, index) { return index !== 23; });
       button.addEventListener("click", function () { playSong(index, true); });
       trackList.appendChild(button);
     });
-    playSong(0, false);
+    player.loop = true;
+    playSong(0, true);
   }
 
   document.getElementById("previous-song").addEventListener("click", function () {
@@ -130,4 +131,5 @@ const photos = allPhotos.filter(function (_, index) { return index !== 23; });
     if (songs.length > 1) playSong(currentSong + 1, true);
   });
 })();
+
 
