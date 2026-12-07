@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Message for Anjali</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      color: #563d48;
+      background:
+        radial-gradient(ellipse at 15% 15%, #ffe1e9 0, transparent 38%),
+        radial-gradient(ellipse at 85% 85%, #f7dce5 0, transparent 38%),
+        #fff7f6;
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    .message {
+      min-height: 2.6em;
+      margin: 12px 0;
+      font-size: clamp(2.8rem, 12vw, 6rem);
+      line-height: 1.2;
+      letter-spacing: .08em;
+    }
+
+    #line-one { color: #563d48; }
+    #line-two { color: #c7335c; }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      margin-left: 6px;
+      vertical-align: -.08em;
+      background: #c7335c;
+      animation: blink .8s steps(2, start) infinite;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 999px;
+      background: #c7335c;
+      color: white;
+      font: 600 14px Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #9f2d4d;
+    }
+
+    .button.secondary {
+      background: #f8e9ed;
+      color: #8f2949;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 0;
+      color: rgba(199, 51, 92, .25);
+      pointer-events: none;
+      animation: float-up 11s linear infinite;
+    }
+
+    .heart:nth-of-type(1) { left: 12%; animation-delay: 0s; font-size: 22px; }
+    .heart:nth-of-type(2) { left: 32%; animation-delay: 3s; font-size: 16px; }
+    .heart:nth-of-type(3) { left: 68%; animation-delay: 1s; font-size: 25px; }
+    .heart:nth-of-type(4) { left: 88%; animation-delay: 5s; font-size: 18px; }
+
+    @keyframes blink { to { visibility: hidden; } }
+
+    @keyframes float-up {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart, .cursor { animation: none; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <span class="heart" aria-hidden="true">♥</span>
+  <span class="heart" aria-hidden="true">♥</span>
+  <span class="heart" aria-hidden="true">♥</span>
+  <span class="heart" aria-hidden="true">♥</span>
+
+  <main>
+    <div class="message"><span id="line-one"></span></div>
+    <div class="message"><span id="line-two"></span><span class="cursor" id="cursor"></span></div>
+
+    <div class="buttons">
+      <button class="button" id="replay" type="button">Replay</button>
+      <a class="button secondary" href="memories.html">Back to memories</a>
+    </div>
+  </main>
+
+  <script>
+    const lineOne = document.getElementById("line-one");
+    const lineTwo = document.getElementById("line-two");
+    const cursor = document.getElementById("cursor");
+    const replayButton = document.getElementById("replay");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let typingTimer;
+
+    function typeText(element, text, index, done) {
+      if (index < text.length) {
+        element.textContent += text[index];
+        typingTimer = window.setTimeout(function () {
+          typeText(element, text, index + 1, done);
+        }, 150);
+      } else if (done) {
+        done();
+      }
+    }
+
+    function startAnimation() {
+      window.clearTimeout(typingTimer);
+      lineOne.textContent = "";
+      lineTwo.textContent = "";
+      cursor.hidden = false;
+
+      if (reducedMotion) {
+        lineOne.textContent = "I LOVE YOU";
+        lineTwo.textContent = "ANJALI";
+        cursor.hidden = true;
+        return;
+      }
+
+      typeText(lineOne, "I LOVE YOU", 0, function () {
+        typingTimer = window.setTimeout(function () {
+          typeText(lineTwo, "ANJALI", 0, function () {
+            cursor.hidden = true;
+          });
+        }, 400);
+      });
+    }
+
+    replayButton.addEventListener("click", startAnimation);
+    startAnimation();
+  </script>
+</body>
+</html>

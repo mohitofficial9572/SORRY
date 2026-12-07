@@ -1,0 +1,73 @@
+﻿:root {
+  --love-rose: #c7335c;
+  --love-deep: #8f2949;
+  --love-pink: #fff0f3;
+  --love-paper: #fffaf8;
+  --love-text: #563d48;
+  --love-muted: #866f79;
+  --love-border: #f0d7df;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 12%, #ffe1e9 0, transparent 38%),
+    radial-gradient(ellipse at 90% 88%, #f8dce5 0, transparent 34%),
+    linear-gradient(145deg, #fff8f7, #fff0f4) !important;
+  color: var(--love-text) !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+
+p {
+  color: var(--love-text);
+}
+
+.book, .cover-page, .note, .memories, header {
+  background: rgba(255, 250, 248, .94) !important;
+  border-color: var(--love-border) !important;
+  box-shadow: 0 18px 55px rgba(143, 41, 73, .11) !important;
+}
+
+.eyebrow, .small-title {
+  color: var(--love-rose) !important;
+}
+
+.button, .next-button, .open-button, .read-button {
+  background: linear-gradient(135deg, var(--love-rose), var(--love-deep)) !important;
+  color: white !important;
+  border-color: transparent !important;
+  box-shadow: 0 7px 18px rgba(143, 41, 73, .2);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.button:hover, .next-button:hover, .open-button:hover, .read-button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(143, 41, 73, .25);
+}
+
+.button.secondary, .no-button {
+  background: #f8e9ed !important;
+  color: var(--love-deep) !important;
+  border-color: var(--love-border) !important;
+}
+
+.red-text, .red-line, .forever {
+  color: var(--love-rose) !important;
+}
+
+.photo-card, .song-card {
+  background: var(--love-paper) !important;
+  border-color: var(--love-border) !important;
+}
+
+.photo-card figcaption, .song-card h3 {
+  color: var(--love-text) !important;
+}
+
+audio {
+  accent-color: var(--love-rose);
+}
